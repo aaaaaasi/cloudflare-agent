@@ -76,7 +76,7 @@ function Chat() {
         </p>
       </header>
 
-      <div className="messages">
+      <div className="messages" role="log" aria-live="polite" aria-relevant="additions">
         {messages.length === 0 && (
           <div className="empty">
             <p>试试这些 prompt：</p>

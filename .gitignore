@@ -12,6 +12,7 @@ dist/
 # 编辑器 / 工具自动生成的配置
 .claude/
 .agents/
+agent/
 skills-lock.json
 
 # 系统文件
