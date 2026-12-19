@@ -42,7 +42,7 @@ function App() {
       </header>
 
       <div className="status-panel">
-        <p>
+        <p role="status" aria-live="polite">
           Status:{" "}
           <strong className={`status status-${status}`}>{status}</strong>
           {connected ? " ✅ 已连接" : " ⚠️ 未连接"}
@@ -104,6 +104,7 @@ function App() {
         }}
       >
         <input
+          aria-label="Message"
           value={textInput}
           onChange={(e) => setTextInput(e.target.value)}
           placeholder="不想说话？直接打字测试（Text → LLM → TTS）"

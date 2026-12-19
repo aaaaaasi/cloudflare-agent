@@ -148,7 +148,7 @@ function Chat() {
 
       <KnowledgeBase agent={agent as unknown as AgentCaller} />
 
-      <div className="messages">
+      <div className="messages" role="log" aria-live="polite" aria-relevant="additions">
         {messages.length === 0 && (
           <div className="empty">
             <p>先在上面添加文档，然后提问试试：</p>
@@ -206,7 +206,7 @@ function Chat() {
           input.value = "";
         }}
       >
-        <input name="message" placeholder="基于知识库提问…" autoFocus />
+        <input aria-label="Message" name="message" placeholder="基于知识库提问…" autoFocus />
         <button type="submit" disabled={status === "streaming"}>
           {status === "streaming" ? "…" : "Send"}
         </button>

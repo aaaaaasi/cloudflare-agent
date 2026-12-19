@@ -295,3 +295,43 @@ button.clear {
   color: var(--muted);
 }
 
+/* Practical interaction defaults: keep the task visible, resilient and touchable. */
+.subtitle, .empty, .metrics, .muted { color: #aeb7c8; }
+
+html { min-width: 320px; color-scheme: dark; }
+body { min-width: 320px; min-height: 100%; }
+button, input, textarea, select { font: inherit; }
+button, [role="button"] { min-height: 44px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible,
+a:focus-visible, summary:focus-visible { outline: 3px solid #9db4ff; outline-offset: 2px; }
+button { transition: background-color 140ms ease, border-color 140ms ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+.app { min-height: 100dvh; min-height: 100svh; height: auto; }
+.messages { min-height: 0; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.message, .empty, .tool-result, .card, .kb, .ws { min-width: 0; }
+.message, .md, pre, code { overflow-wrap: anywhere; }
+.composer { padding-bottom: max(0px, env(safe-area-inset-bottom)); }
+.composer input, .kb-form input, .kb-form textarea, .ws-form input { min-height: 44px; min-width: 0; }
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+}
+@media (max-width: 600px) {
+  .app { padding: max(16px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); }
+  header h1 { font-size: clamp(1.2rem, 5vw, 1.5rem); }
+  .subtitle { line-height: 1.5; }
+  .composer { flex-wrap: wrap; }
+  .composer input { flex: 1 1 100%; width: 100%; }
+  .composer button { flex: 1 1 auto; }
+  .ws-form { grid-template-columns: minmax(0, 1fr); }
+  .ws-item { align-items: flex-start; flex-wrap: wrap; }
+  .ws-stage { max-width: 100%; }
+  .kb-list li { align-items: flex-start; gap: 8px; }
+}
+@media (max-width: 380px) {
+  .app { padding-left: 12px; padding-right: 12px; }
+  .approval-buttons > *, .call-buttons > * { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  button:active:not(:disabled) { transform: none; }
+}
